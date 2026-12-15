@@ -1,0 +1,168 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<etapa xmlns="http://www.uniovi.es" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.uniovi.es etapa.xsd" numero="19" fecha="2026-09-11" tipoEtapa="media montaña">
+    <nombre>Etapa 19 Vélez-Málaga-Peñas Blancas. Estepona</nombre>
+    <longitud unidad="km">210.8</longitud>
+    <ganador>
+        <tiempoGanador>PT5H0M54S</tiempoGanador>
+        <velocidadMedia unidad="km/h">41.874</velocidadMedia>
+    </ganador>
+    <desnivel unidad="m">3987</desnivel>
+    <lugarSalida>
+        <longitudSalida unidad="grados">-4.0992</longitudSalida>
+        <latitudSalida unidad="grados">36.7822</latitudSalida>
+        <altitudSalida unidad="m">60</altitudSalida>
+    </lugarSalida>
+    <lugarMeta>
+        <longitudMeta unidad="grados">-5.1844</longitudMeta>
+        <latitudMeta unidad="grados">36.5061</latitudMeta>
+        <altitudMeta unidad="m">1003</altitudMeta>
+    </lugarMeta>
+    
+    <hitos>
+        <hito tipo="puerto">
+            <nombre_hito>Puerto de las Abejas</nombre_hito>
+            <categoria>2ª Categoría</categoria>
+            <longitudHito unidad="grados">-4.8914</longitudHito>
+            <latitudHito unidad="grados">36.6897</latitudHito>
+            <altitudHito unidad="m">822</altitudHito>
+            <distancia_hito unidad="km">91</distancia_hito>
+        </hito>
+
+        <hito tipo="puerto">
+            <nombre_hito>Puerto del Viento</nombre_hito>
+            <categoria>2ª Categoría</categoria>
+            <longitudHito unidad="grados">-5.1052</longitudHito>
+            <latitudHito unidad="grados">36.7801</latitudHito>
+            <altitudHito unidad="m">1070</altitudHito>
+            <distancia_hito unidad="km">111.3</distancia_hito>
+        </hito>
+
+        <hito tipo="meta volante">
+            <nombre_hito>San Pedro Alcántara</nombre_hito>
+            <longitudHito unidad="grados">-4.9905</longitudHito>
+            <latitudHito unidad="grados">36.4866</latitudHito>
+            <altitudHito unidad="m">16</altitudHito>
+            <distancia_hito unidad="km">169.5</distancia_hito>
+        </hito>
+    </hitos>
+
+    <puntos>
+        <punto>
+            <nombrePunto>Málaga (Paso Urbano)</nombrePunto>
+            <longitudPunto unidad="grados">-4.4214</longitudPunto>
+            <latitudPunto unidad="grados">36.7212</latitudPunto>
+            <altitudPunto unidad="m">11</altitudPunto>
+            <distanciaPunto unidad="km">35.0</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>Cártama</nombrePunto>
+            <longitudPunto unidad="grados">-4.6302</longitudPunto>
+            <latitudPunto unidad="grados">36.7118</latitudPunto>
+            <altitudPunto unidad="m">96</altitudPunto>
+            <distanciaPunto unidad="km">52.0</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>Alozaina</nombrePunto>
+            <longitudPunto unidad="grados">-4.8569</longitudPunto>
+            <latitudPunto unidad="grados">36.7275</latitudPunto>
+            <altitudPunto unidad="m">386</altitudPunto>
+            <distanciaPunto unidad="km">78.0</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>El Burgo</nombrePunto>
+            <longitudPunto unidad="grados">-4.9481</longitudPunto>
+            <latitudPunto unidad="grados">36.7903</latitudPunto>
+            <altitudPunto unidad="m">591</altitudPunto>
+            <distanciaPunto unidad="km">101.0</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>Ronda (Circunvalación)</nombrePunto>
+            <longitudPunto unidad="grados">-5.1612</longitudPunto>
+            <latitudPunto unidad="grados">36.7462</latitudPunto>
+            <altitudPunto unidad="m">740</altitudPunto>
+            <distanciaPunto unidad="km">124.0</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>Puerto del Madroño</nombrePunto>
+            <longitudPunto unidad="grados">-5.0489</longitudPunto>
+            <latitudPunto unidad="grados">36.6341</latitudPunto>
+            <altitudPunto unidad="m">945</altitudPunto>
+            <distanciaPunto unidad="km">147.9</distanciaPunto>
+        </punto>
+        <punto>
+            <nombrePunto>Estepona (Casco Urbano)</nombrePunto>
+            <longitudPunto unidad="grados">-5.1444</longitudPunto>
+            <latitudPunto unidad="grados">36.4256</latitudPunto>
+            <altitudPunto unidad="m">15</altitudPunto>
+            <distanciaPunto unidad="km">186.1</distanciaPunto>
+        </punto>
+    </puntos>
+
+    <resultadosEtapa>
+        <podio_etapa>
+            <primero>
+                <nombre_ciclista>Edward Dunbar</nombre_ciclista>
+                <equipo>PINARELLO-Q36.5</equipo>
+                <tiempo_lider>05:00:54</tiempo_lider>
+            </primero>
+            <segundo>
+                <nombre_ciclista>Santiago Buitrago</nombre_ciclista>
+                <equipo>Bahrain Victorious</equipo>
+                <diferencia_tiempo>00:00:14</diferencia_tiempo>
+            </segundo>
+            <tercero>
+                <nombre_ciclista>Thomas Gloag</nombre_ciclista>
+                <equipo>PINARELLO-Q36.5</equipo>
+                <diferencia_tiempo>00:00:23</diferencia_tiempo>
+            </tercero>
+        </podio_etapa>
+        <clasificacion_general>
+            <primeroClasificacion>
+                <nombre_ciclista>Enric Mas</nombre_ciclista>
+                <equipo>Movistar Team</equipo>
+                <tiempo_lider>17:52:03</tiempo_lider>
+            </primeroClasificacion>
+            <segundoClasificacion>
+                <nombre_ciclista>Primož Roglič</nombre_ciclista>
+                <equipo>Bora-hansgrohe</equipo>
+                <diferencia_tiempo>00:01:37</diferencia_tiempo>
+            </segundoClasificacion>
+            <terceroClasificacion>
+                <nombre_ciclista>Felix Gall</nombre_ciclista>
+                <equipo>Decathlon CMA CGM Team</equipo>
+                <diferencia_tiempo>00:03:01</diferencia_tiempo>
+            </terceroClasificacion>
+        </clasificacion_general>
+        <clasificacion_equipos>
+            <primer_equipo>
+                <nombre_equipo>Decathlon-CMA CGM</nombre_equipo>
+                <tiempo_equipo>18:00:20</tiempo_equipo>
+            </primer_equipo>
+            <segundo_equipo>
+                <nombre_equipo>XDS-Astana Team</nombre_equipo>
+                <diferencia_tiempo>00:58:06</diferencia_tiempo>
+            </segundo_equipo>
+            <tercer_equipo>
+                <nombre_equipo>Groupama-FDJ United</nombre_equipo>
+                <diferencia_tiempo>01:09:36</diferencia_tiempo>
+            </tercer_equipo>
+        </clasificacion_equipos>
+    </resultadosEtapa>
+    
+    <multimedia>
+        <fotos>
+            <foto>multimedia/foto1.jpeg</foto>
+            <foto>multimedia/foto2.jpg</foto> 
+        </fotos>
+        <referencias>
+            <referencia>https://www.lavuelta.es/es/etapa-19</referencia>
+            <referencia>https://es.wikipedia.org/wiki/19.%C2%AA_etapa_de_la_Vuelta_a_Espa%C3%B1a_2026</referencia>
+        </referencias>
+        <videos>
+            <video>multimedia/video1.mp4</video>
+        </videos>
+        <sonidos>
+            <sonido>multimedia/audio1.mp3</sonido>
+        </sonidos>
+    </multimedia>
+</etapa>
