@@ -1,0 +1,97 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026: Etapa</title>
+
+    <meta name="author" content="Santiago Jose Araque Velez" />
+    <meta name="description" content="Documento de la etapa del proyecto LaVuelta2026" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" href="multimedia/favicon.ico" />
+    <!-- Enlace para la css de  leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Enlace para el script de  leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!--Enlace a jquery-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/etapa.js" defer></script>
+</head>
+
+<body>
+    <!-- contenido de etapa.html  -->
+    <header>
+        <h1> <a href="index.html">LaVuelta2026</a> </h1>
+        <button type="button" aria-label="Abrir menu de navegacion" aria-expanded="false">☰</button>
+
+        <nav>
+            <a href="index.html" title="Pagina principal de la etapa 19 de LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" title="Pagina del ciclista especifico de LaVuelta2026">Ciclista</a>
+            <a href="equipo.html" title="Pagina del equipo del ciclista especifico de  LaVuelta2026">Equipo</a>
+            <a href="etapa.html" aria-current="page"
+                title="Pagina con detalles de la etapa 19 de LaVuelta2026">Etapa</a>
+            <a href="meteorologia.html"
+                title="Pagina principal de la meteorologia etapa 19 de LaVuelta2026">Meteorologia</a>
+            <a href="clasificaciones.php"
+                title="Pagina principal de la clasificaciones de la etapa 19 de LaVuelta2026">Clasificaciones</a>
+            <a href="juegos.html" title="Pagina sobre preguntas interactivas la etapa 19 de LaVuelta2026">Juegos</a>
+            <a href="ayuda.html" title="Ayuda sobre la pagina de la etapa 19 de LaVuelta2026">Ayuda</a>
+        </nav>
+    </header>
+    <!-- herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" />
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+        </search>
+
+        <a href="php/admin.php" title="Iniciar sesion admin">
+            <img src="multimedia/admin.png" alt="Icono de usuario" width="16" height="16"/>
+            Admin
+        </a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li>
+                <a href="index.html">Inicio</a>
+            </li>
+
+            <li>&gt;&gt;</li>
+
+            <li>Etapa</li>
+
+        </ol>
+    </nav>
+
+    <main>
+        <h2>Etapa</h2>
+        <label for="archivoXML">Selecciona el archivo xm de la etapa</label>
+        <input type="file" id="archivoXML" accept=".xml" />
+    </main>
+
+
+    <footer>
+        <p>Santiago Jose Araque Velez</p>
+        <address>
+            <a href="mailto:UO305904@uniovi.es"> UO305904@uniovi.es</a>
+        </address>
+    </footer>
+
+</body>
+
+</html>
