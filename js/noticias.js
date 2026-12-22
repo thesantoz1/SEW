@@ -18,11 +18,11 @@ class Noticias {
         section.setAttribute("title", "Noticias")
         const titulo = document.createElement('h3');
         titulo.textContent = 'Noticias';
-        seccion.appendChild(titulo);
+        section.appendChild(titulo);
         if (!datos || !Array.isArray(datos.data) || datos.data.length === 0) {
             const aviso = document.createElement('p');
             aviso.textContent = 'No hay noticias disponibles.';
-            contenedor.appendChild(aviso);
+            section.appendChild(aviso);
             return;
         }
         datos.data.forEach(element => {
