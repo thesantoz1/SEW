@@ -116,7 +116,7 @@ class Equipo{
     }
 }
 var miequipo = new Equipo("Soudal Quick-Step","SOQ","Belgica")
-miequipo.rellenarAtributos("STEELS Tom","UCI WorldTeam")
+miequipo.rellenarAtributos("STEELS Tom","UCI WorldTeam","https://www.lavuelta.es/es/equipo/SOQ/soudal-quick-step")
 const section = document.createElement("section")
 const h3 = document.createElement("h3")
 h3.textContent = `${miequipo.datosBasicos()} y el pais que representa es : 
@@ -126,8 +126,6 @@ section.insertAdjacentHTML("beforeend",miequipo.getInformacionSecundaria())
 const equipo = document.querySelector("h2")
 equipo.insertAdjacentElement("afterend",section)
 
-const sectionDocument=document.querySelector("h2 + section")
-sectionDocument.insertAdjacentElement("afterend",section)
 
 
 miequipo.getPaginaWeb()

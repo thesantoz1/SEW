@@ -35,7 +35,7 @@ section:has(video) {
     align-items: flex-start;
 }
 
-/* Especifidad : 003 */
+/* Especifidad : 002 */
 section:has(article) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -44,7 +44,7 @@ section:has(article) {
     gap: 1em;
 }
 
-/* Especifidad : 004 */
+/* Especifidad : 003 */
 section:has(article) h3 {
     grid-column: 1 / -1;
     /* Hace que el h3 ocupe desde la primera hasta la última columna */
@@ -74,14 +74,16 @@ header {
     grid-area: cabecera;
 }
 
-/* Especifidad : 002 */
-header+nav {
+/* Especifidad : 011 */
+nav[aria-label="migas"] {
     grid-area: migas;
 }
+
 
 /* Especifidad : 001 */
 main {
     grid-area: contenido;
+    padding: 1.5em 2.5em 2.5em;
 }
 
 /* Especifidad : 001 */
@@ -96,7 +98,7 @@ footer {
 /* Especifidad : 001 */
 form {
     width: fit-content;
-    max-width: 100vh;
+    max-width: 90vw;
     display: flex;
     flex-direction: row;
 
@@ -118,7 +120,7 @@ search {
     border: 0.2em solid;
 }
 
-/* Especifidad : 001 */
+/* Especifidad : 011 */
 input[type="search"] {
     border: none;
 
@@ -135,6 +137,8 @@ fieldset {
 
 }
 
+
+
 /* Especifidad : 002 */
 fieldset>fieldset {
     border: none;
@@ -146,10 +150,13 @@ header>button {
     display: none;
 }
 
-main>div {
-    max-width: 90%;
+/* Especifidad : 003 */
+main>section>div {
+    max-width: 90vw;
     height: 60vh;
 }
+
+
 
 @media (max-width: 1024px) {
 
@@ -205,11 +212,29 @@ main>div {
 
     }
 
-    
-    
+
+    /* Especifidad : 002 */
     div:has(search) {
-    flex-direction: column;
+        flex-direction: column;
     }
+
+    /* Especifidad : 003 */
+    main section a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        max-width: 100%;
+    }
+
+    /* Especifidad : 002 */
+    section:has(video) video {
+        width: 100%;
+        max-width: 100vw;
+        height: auto;
+        display: block;
+    }
+
+
+
 }
 
 @media (max-width: 768px) {

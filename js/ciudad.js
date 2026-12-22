@@ -88,9 +88,14 @@ class Ciudad {
     }
 
     escribirEnDocumentoMeteorologia(datos) {
+        const timestamp = Date.now()
         const section = document.createElement("section")
         const h3 = document.createElement("h3")
-        const date = new Date(Date.now()).toLocaleTimeString("es-ES")
+        const date = new Intl.DateTimeFormat('es-ES', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).format(new Date(timestamp));
         h3.textContent = `El tiempo meteorologico hoy ${date}`
         const img = document.createElement("img")
         img.setAttribute("src", `https://openweathermap.org/img/wn/${datos.icono}@2x.png`)

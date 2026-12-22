@@ -5,11 +5,15 @@
 <!ELEMENT tiempoGanador (#PCDATA)>
 <!ELEMENT velocidadMedia (#PCDATA)>
 <!ELEMENT desnivel (#PCDATA)>
-<!ELEMENT lugarSalida (longitudSalida, latitudSalida, altitudSalida)>
+<!ELEMENT lugarSalida (ciudadSalida, longitudSalida, latitudSalida, altitudSalida)>
+<!ATTLIST lugarSalida nombre CDATA #REQUIRED>
+<!ELEMENT ciudadSalida (#PCDATA)>
 <!ELEMENT longitudSalida (#PCDATA)>
 <!ELEMENT latitudSalida (#PCDATA)>
 <!ELEMENT altitudSalida (#PCDATA)>
-<!ELEMENT lugarMeta (longitudMeta, latitudMeta, altitudMeta)>
+<!ELEMENT lugarMeta (ciudadMeta, longitudMeta, latitudMeta, altitudMeta)>
+<!ATTLIST lugarMeta nombre CDATA #REQUIRED>
+<!ELEMENT ciudadMeta (#PCDATA)>
 <!ELEMENT longitudMeta (#PCDATA)>
 <!ELEMENT latitudMeta (#PCDATA)>
 <!ELEMENT altitudMeta (#PCDATA)>

@@ -21,7 +21,7 @@ class Formulario {
         if (formData.get('tipo_etapa') == 'media_montaña') this.puntuacion++
         if (parseFloat(formData.get('pregunta8')) == 210.8) this.puntuacion++
         const hitosSeleccionados = formData.getAll("hitos");
-        if (hitosSeleccionados.includes("sprint intermedio") && hitosSeleccionados.includes("puerto montaña")) this.puntuacion++ 
+        if (hitosSeleccionados.includes("sprint_intermedio") && hitosSeleccionados.includes("puerto_montaña")) this.puntuacion++ 
         if (parseInt(formData.get('pregunta9'), 10) == 4052) this.puntuacion++
 
         this.calificar()
@@ -31,7 +31,7 @@ class Formulario {
         if (this.resultado) this.resultado.remove()
         this.resultado = document.createElement("p")
         this.resultado.textContent =
-            `${this.nombre}, has obtenido ${this.puntuacion} puntos. ` +
+            `${this.nombre}, has obtenido ${this.puntuacion} puntos. sobre 8  ` +
             `La dureza que has asignado es ${this.dureza} y tu descripción: ${this.descripcion}`
         this.form.insertAdjacentElement("afterend", this.resultado)
     }

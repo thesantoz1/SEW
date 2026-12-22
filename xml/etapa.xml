@@ -1,102 +1,189 @@
-<?xml version="1.1" encoding="UTF-8"?>
-<etapa xmlns="http://www.uniovi.es" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.uniovi.es etapa.xsd" numero="19" fecha="2026-09-11" tipoEtapa="media montaña">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+<etapa numero="19" fecha="2026-09-11" tipoEtapa="media montaña">
     <nombre>Etapa 19 Vélez-Málaga-Peñas Blancas. Estepona</nombre>
     <longitud unidad="km">210.8</longitud>
     <ganador>
         <tiempoGanador>PT5H0M54S</tiempoGanador>
-        <velocidadMedia unidad="km/h">41.874</velocidadMedia>
+        <velocidadMedia unidad="km/h">42.03</velocidadMedia>
     </ganador>
-    <desnivel unidad="m">3987</desnivel>
-    <lugarSalida>
-        <longitudSalida unidad="grados">-4.0992</longitudSalida>
-        <latitudSalida unidad="grados">36.7822</latitudSalida>
-        <altitudSalida unidad="m">60</altitudSalida>
+    <desnivel unidad="m">4052</desnivel>
+    <lugarSalida nombre="Vélez-Málaga (Salida)">
+        <ciudadSalida>Vélez-Málaga</ciudadSalida>
+        <longitudSalida unidad="grados">-4.124569</longitudSalida>
+        <latitudSalida unidad="grados">36.729258</latitudSalida>
+        <altitudSalida unidad="m">10</altitudSalida>
     </lugarSalida>
-    <lugarMeta>
-        <longitudMeta unidad="grados">-5.1844</longitudMeta>
-        <latitudMeta unidad="grados">36.5061</latitudMeta>
-        <altitudMeta unidad="m">1003</altitudMeta>
+    <lugarMeta nombre="Peñas Blancas (Meta)">
+        <ciudadMeta>Peñas Blancas (Estepona)</ciudadMeta>
+        <longitudMeta unidad="grados">-5.2104</longitudMeta>
+        <latitudMeta unidad="grados">36.4952</latitudMeta>
+        <altitudMeta unidad="m">1268</altitudMeta>
     </lugarMeta>
     
     <hitos>
-        <hito tipo="puerto">
+        <hito tipo="puerto de montaña">
             <nombre_hito>Puerto de las Abejas</nombre_hito>
-            <categoria>2ª Categoría</categoria>
-            <longitudHito unidad="grados">-4.8914</longitudHito>
-            <latitudHito unidad="grados">36.6897</latitudHito>
-            <altitudHito unidad="m">822</altitudHito>
+            <categoria>2ª categoría</categoria>
+            <longitudHito unidad="grados">-4.9293</longitudHito>
+            <latitudHito unidad="grados">36.7493</latitudHito>
+            <altitudHito unidad="m">814</altitudHito>
             <distancia_hito unidad="km">91</distancia_hito>
         </hito>
 
-        <hito tipo="puerto">
+        <hito tipo="puerto de montaña">
             <nombre_hito>Puerto del Viento</nombre_hito>
-            <categoria>2ª Categoría</categoria>
-            <longitudHito unidad="grados">-5.1052</longitudHito>
-            <latitudHito unidad="grados">36.7801</latitudHito>
-            <altitudHito unidad="m">1070</altitudHito>
+            <categoria>2ª categoría</categoria>
+            <longitudHito unidad="grados">-5.048511</longitudHito>
+            <latitudHito unidad="grados">36.788952</latitudHito>
+            <altitudHito unidad="m">1064</altitudHito>
             <distancia_hito unidad="km">111.3</distancia_hito>
         </hito>
 
-        <hito tipo="meta volante">
-            <nombre_hito>San Pedro Alcántara</nombre_hito>
-            <longitudHito unidad="grados">-4.9905</longitudHito>
-            <latitudHito unidad="grados">36.4866</latitudHito>
-            <altitudHito unidad="m">16</altitudHito>
-            <distancia_hito unidad="km">169.5</distancia_hito>
+        <hito tipo="Sprint intermedio">
+            <nombre_hito>Estepona</nombre_hito>
+            <longitudHito unidad="grados">-5.1444</longitudHito>
+            <latitudHito unidad="grados">36.4256</latitudHito>
+            <altitudHito unidad="m">10</altitudHito>
+            <distancia_hito unidad="km">186.1</distancia_hito>
         </hito>
     </hitos>
 
     <puntos>
-        <punto>
-            <nombrePunto>Málaga (Paso Urbano)</nombrePunto>
-            <longitudPunto unidad="grados">-4.4214</longitudPunto>
-            <latitudPunto unidad="grados">36.7212</latitudPunto>
-            <altitudPunto unidad="m">11</altitudPunto>
-            <distanciaPunto unidad="km">35.0</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>Cártama</nombrePunto>
-            <longitudPunto unidad="grados">-4.6302</longitudPunto>
-            <latitudPunto unidad="grados">36.7118</latitudPunto>
-            <altitudPunto unidad="m">96</altitudPunto>
-            <distanciaPunto unidad="km">52.0</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>Alozaina</nombrePunto>
-            <longitudPunto unidad="grados">-4.8569</longitudPunto>
-            <latitudPunto unidad="grados">36.7275</latitudPunto>
-            <altitudPunto unidad="m">386</altitudPunto>
-            <distanciaPunto unidad="km">78.0</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>El Burgo</nombrePunto>
-            <longitudPunto unidad="grados">-4.9481</longitudPunto>
-            <latitudPunto unidad="grados">36.7903</latitudPunto>
-            <altitudPunto unidad="m">591</altitudPunto>
-            <distanciaPunto unidad="km">101.0</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>Ronda (Circunvalación)</nombrePunto>
-            <longitudPunto unidad="grados">-5.1612</longitudPunto>
-            <latitudPunto unidad="grados">36.7462</latitudPunto>
-            <altitudPunto unidad="m">740</altitudPunto>
-            <distanciaPunto unidad="km">124.0</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>Puerto del Madroño</nombrePunto>
-            <longitudPunto unidad="grados">-5.0489</longitudPunto>
-            <latitudPunto unidad="grados">36.6341</latitudPunto>
-            <altitudPunto unidad="m">945</altitudPunto>
-            <distanciaPunto unidad="km">147.9</distanciaPunto>
-        </punto>
-        <punto>
-            <nombrePunto>Estepona (Casco Urbano)</nombrePunto>
-            <longitudPunto unidad="grados">-5.1444</longitudPunto>
-            <latitudPunto unidad="grados">36.4256</latitudPunto>
-            <altitudPunto unidad="m">15</altitudPunto>
-            <distanciaPunto unidad="km">186.1</distanciaPunto>
-        </punto>
-    </puntos>
+    <punto>
+        <nombrePunto>Vélez-Málaga (Salida)</nombrePunto>
+        <longitudPunto unidad="grados">-4.124569</longitudPunto>
+        <latitudPunto unidad="grados">36.729258</latitudPunto>
+        <altitudPunto unidad="m">10</altitudPunto>
+        <distanciaPunto unidad="km">0.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Benajarafe</nombrePunto>
+        <longitudPunto unidad="grados">-4.1951</longitudPunto>
+        <latitudPunto unidad="grados">36.7161</latitudPunto>
+        <altitudPunto unidad="m">12</altitudPunto>
+        <distanciaPunto unidad="km">6.3</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Rincón de la Victoria</nombrePunto>
+        <longitudPunto unidad="grados">-4.2789</longitudPunto>
+        <latitudPunto unidad="grados">36.7164</latitudPunto>
+        <altitudPunto unidad="m">10</altitudPunto>
+        <distanciaPunto unidad="km">13.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>La Cala del Moral</nombrePunto>
+        <longitudPunto unidad="grados">-4.3211</longitudPunto>
+        <latitudPunto unidad="grados">36.7144</latitudPunto>
+        <altitudPunto unidad="m">10</altitudPunto>
+        <distanciaPunto unidad="km">16.9</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>El Palo (Málaga)</nombrePunto>
+        <longitudPunto unidad="grados">-4.3564</longitudPunto>
+        <latitudPunto unidad="grados">36.7208</latitudPunto>
+        <altitudPunto unidad="m">8</altitudPunto>
+        <distanciaPunto unidad="km">19.5</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Málaga (Paso Urbano)</nombrePunto>
+        <longitudPunto unidad="grados">-4.4214</longitudPunto>
+        <latitudPunto unidad="grados">36.7212</latitudPunto>
+        <altitudPunto unidad="m">11</altitudPunto>
+        <distanciaPunto unidad="km">27.4</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Cártama</nombrePunto>
+        <longitudPunto unidad="grados">-4.6302</longitudPunto>
+        <latitudPunto unidad="grados">36.7118</latitudPunto>
+        <altitudPunto unidad="m">81</altitudPunto>
+        <distanciaPunto unidad="km">48.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Coín</nombrePunto>
+        <longitudPunto unidad="grados">-4.7561</longitudPunto>
+        <latitudPunto unidad="grados">36.6594</latitudPunto>
+        <altitudPunto unidad="m">156</altitudPunto>
+        <distanciaPunto unidad="km">61.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Alozaina</nombrePunto>
+        <longitudPunto unidad="grados">-4.8569</longitudPunto>
+        <latitudPunto unidad="grados">36.7275</latitudPunto>
+        <altitudPunto unidad="m">381</altitudPunto>
+        <distanciaPunto unidad="km">80.5</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Yunquera</nombrePunto>
+        <longitudPunto unidad="grados">-4.9214</longitudPunto>
+        <latitudPunto unidad="grados">36.7322</latitudPunto>
+        <altitudPunto unidad="m">681</altitudPunto>
+        <distanciaPunto unidad="km">88.2</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Puerto de Las Abejas</nombrePunto>
+        <longitudPunto unidad="grados">-4.9293</longitudPunto>
+        <latitudPunto unidad="grados">36.7493</latitudPunto>
+        <altitudPunto unidad="m">814</altitudPunto>
+        <distanciaPunto unidad="km">91.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>El Burgo</nombrePunto>
+        <longitudPunto unidad="grados">-4.9481</longitudPunto>
+        <latitudPunto unidad="grados">36.7903</latitudPunto>
+        <altitudPunto unidad="m">591</altitudPunto>
+        <distanciaPunto unidad="km">97.7</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Puerto del Viento</nombrePunto>
+        <longitudPunto unidad="grados">-5.048511</longitudPunto>
+        <latitudPunto unidad="grados">36.788952</latitudPunto>
+        <altitudPunto unidad="m">1064</altitudPunto>
+        <distanciaPunto unidad="km">111.3</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Ronda (Circunvalación)</nombrePunto>
+        <longitudPunto unidad="grados">-5.1612</longitudPunto>
+        <latitudPunto unidad="grados">36.7462</latitudPunto>
+        <altitudPunto unidad="m">721</altitudPunto>
+        <distanciaPunto unidad="km">122.6</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Puerto del Madroño</nombrePunto>
+        <longitudPunto unidad="grados">-5.0489</longitudPunto>
+        <latitudPunto unidad="grados">36.6341</latitudPunto>
+        <altitudPunto unidad="m">945</altitudPunto>
+        <distanciaPunto unidad="km">147.9</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>San Pedro de Alcántara</nombrePunto>
+        <longitudPunto unidad="grados">-4.9912</longitudPunto>
+        <latitudPunto unidad="grados">36.4883</latitudPunto>
+        <altitudPunto unidad="m">52</altitudPunto>
+        <distanciaPunto unidad="km">169.5</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Guadalmina</nombrePunto>
+        <longitudPunto unidad="grados">-5.0134</longitudPunto>
+        <latitudPunto unidad="grados">36.4794</latitudPunto>
+        <altitudPunto unidad="m">15</altitudPunto>
+        <distanciaPunto unidad="km">173.0</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Estepona (Casco Urbano)</nombrePunto>
+        <longitudPunto unidad="grados">-5.1444</longitudPunto>
+        <latitudPunto unidad="grados">36.4256</latitudPunto>
+        <altitudPunto unidad="m">10</altitudPunto>
+        <distanciaPunto unidad="km">186.1</distanciaPunto>
+    </punto>
+    <punto>
+        <nombrePunto>Peñas Blancas (Meta)</nombrePunto>
+        <longitudPunto unidad="grados">-5.2104</longitudPunto>
+        <latitudPunto unidad="grados">36.4952</latitudPunto>
+        <altitudPunto unidad="m">1268</altitudPunto>
+        <distanciaPunto unidad="km">210.8</distanciaPunto>
+    </punto>
+</puntos>
 
     <resultadosEtapa>
         <podio_etapa>
@@ -151,12 +238,13 @@
     
     <multimedia>
         <fotos>
-            <foto>multimedia/foto1.jpeg</foto>
+            <foto>multimedia/foto1.jpg</foto>
             <foto>multimedia/foto2.jpg</foto> 
         </fotos>
         <referencias>
             <referencia>https://www.lavuelta.es/es/etapa-19</referencia>
             <referencia>https://es.wikipedia.org/wiki/19.%C2%AA_etapa_de_la_Vuelta_a_Espa%C3%B1a_2026</referencia>
+            <referencia>http://elpais.com/deportes/resultados/ciclismo/vuelta_espana/calendario/</referencia>
         </referencias>
         <videos>
             <video>multimedia/video1.mp4</video>

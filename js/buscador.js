@@ -27,11 +27,19 @@ class Buscador {
             }
         }
         console.log(resultados)
-        resultados.forEach(element => {
-            var new_text = element.textContent.replaceAll(regexp, '<mark>$&</mark>')
-            element.parentElement.innerHTML = new_text
-
+        resultados.forEach(node => {
+            const partes = node.textContent.split(new RegExp(`(${textoABuscar})`, 'gi'));
+            node.replaceWith(...partes.map((parte, indice) => {
+                if (indice % 2 === 0) return document.createTextNode(parte);
+                const marca = document.createElement('mark');
+                marca.textContent = parte;
+                return marca;
+            }));
         });
+        const primeraCoincidencia = document.querySelector("mark");
+        if (primeraCoincidencia) {
+            primeraCoincidencia.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
     }
 
     limpiar_busqueda() {

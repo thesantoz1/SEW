@@ -2,7 +2,7 @@ class Carrusel {
     constructor(busqueda) {
         this.busqueda = busqueda
         this.actual = 0
-        this.maximo = 0;
+        this.maximo = 4;
     }
     getFotografias() {
         var flickrAPI = "https://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?";

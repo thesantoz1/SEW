@@ -80,7 +80,7 @@ class GestorBaseDatos
         $db = null;
         try {
             $db = $this->conectarServidor();
-            
+
 
             $script = $this->leerScriptSQL("crearBD-Lavuelta2026.sql");
             $consultas = explode(";", $script);
@@ -111,8 +111,8 @@ class GestorBaseDatos
     {
         $db = null;
         try {
-            $db = $this->conectarBaseDatos();
-            
+            $db = $this->conectarServidor();
+
 
             $script = $this->leerScriptSQL("borrarBD-Lavuelta2026.sql");
             $consultas = explode(";", $script);
@@ -129,7 +129,7 @@ class GestorBaseDatos
                 }
             }
         } catch (Exception $e) {
-            return "Error al crear la base de datos: " . $e->getMessage();
+            return "Error al borrar la base de datos: " . $e->getMessage();
         } finally {
             if ($db !== null) {
                 $db->close();
@@ -146,7 +146,7 @@ class GestorBaseDatos
         $db = null;
         try {
             $db = $this->conectarBaseDatos();
-           
+
 
             $script = $this->leerScriptSQL("reinicializarBD-Lavuelta2026.sql");
             $consultas = explode(";", $script);
@@ -163,7 +163,7 @@ class GestorBaseDatos
                 }
             }
         } catch (Exception $e) {
-            return "Error al crear la base de datos: " . $e->getMessage();
+            return "Error al inicializar la base de datos: " . $e->getMessage();
         } finally {
             if ($db !== null) {
                 $db->close();
@@ -178,41 +178,54 @@ class GestorBaseDatos
     {
         $db = null;
         $etapas = null;
+        $statement = null;
         try {
             $db = $this->conectarBaseDatos();
-            
 
             $query = $this->leerScriptSQL("insertarEtapa.sql");
             $query = trim($query);
             $statement = $db->prepare($query);
-            $archivo = "etapas.csv";
+            $archivo = __DIR__ . "/etapas.csv";
 
             if (($etapas = fopen($archivo, 'r')) !== false) {
-                fgetcsv($etapas, 0, ',');
+                fgetcsv($etapas, 0, ';'); // saltar cabecera
+
                 while (($etapa = fgetcsv($etapas, 0, ';')) !== false) {
+                    if (count($etapa) < 6) {
+                        continue;
+                    }
+
+                    $num     = trim((string) $etapa[0]);
+                    $fecha   = trim((string) $etapa[1]);
+                    $salida  = trim((string) $etapa[2]);
+                    $llegada = trim((string) $etapa[3]);
+                    $km      = preg_replace('/[^0-9.]/', '', str_replace(',', '.', trim((string) $etapa[4])));
+
                     $statement->bind_param(
                         "sssss",
-                        $etapa[0],
-                        $etapa[1],
-                        $etapa[2],
-                        $etapa[3],
-                        $etapa[4]
+                        $num,
+                        $fecha,
+                        $salida,
+                        $llegada,
+                        $km
                     );
                     $statement->execute();
                 }
+            } else {
+                throw new Exception("No se pudo abrir el archivo CSV '$archivo'.");
             }
         } catch (Exception $e) {
-            return "Error al crear la base de datos: " . $e->getMessage();
+            return "Error al cargar el CSV: " . $e->getMessage();
         } finally {
-
+            if ($statement instanceof mysqli_stmt) {
+                $statement->close();
+            }
             if (is_resource($etapas)) {
                 fclose($etapas);
             }
-
             if ($db !== null) {
                 $db->close();
             }
-           
         }
         return "etapa guardada exitosamente";
     }
@@ -222,10 +235,11 @@ class GestorBaseDatos
     public function cargarJSON(): string
     {
         $db = null;
-        $etapas = null;
+        $statementInsertarEquipo = null;
+        $statementInsertarCorredor = null;
         try {
             $db = $this->conectarBaseDatos();
-            
+
 
             $queryInsertarEquipo = $this->leerScriptSQL("insertarEquipo.sql");
             $queryInsertarEquipo = trim($queryInsertarEquipo);
@@ -235,8 +249,14 @@ class GestorBaseDatos
             $queryInsertarCorredor = trim($queryInsertarCorredor);
             $statementInsertarCorredor = $db->prepare($queryInsertarCorredor);
 
-            $contenido = file_get_contents("lavuelta.json");
+            $contenido = file_get_contents(__DIR__ . "/../js/lavuelta.json");
+            if ($contenido === false) {
+                throw new Exception("No se pudo leer lavuelta.json");
+            }
             $arrayEquipos = json_decode($contenido, true);
+            if (!is_array($arrayEquipos) || !isset($arrayEquipos['equipos'])) {
+                throw new Exception("JSON inválido o sin clave 'equipos'.");
+            }
             $id = 0;
             foreach ($arrayEquipos['equipos'] as $equipo) {
 
@@ -264,14 +284,20 @@ class GestorBaseDatos
                 $id++;
             }
         } catch (Exception $e) {
-            return "Error al conectar la base de datos: " . $e->getMessage();
+            return "Error al cargar los corredores y equipos del JSON " . $e->getMessage();
         } finally {
 
+            if ($statementInsertarCorredor !== null) {
+                $statementInsertarCorredor->close();
+            }
+
+            if ($statementInsertarEquipo !== null) {
+                $statementInsertarEquipo->close();
+            }
 
             if ($db !== null) {
                 $db->close();
             }
-            
         }
         return "corredores y equipos guardados exitosamente";
     }
@@ -281,46 +307,48 @@ class GestorBaseDatos
     public function cargarXML(): string
     {
         $db = null;
-        $etapas = null;
+        $statement = null;
+
         try {
             $db = $this->conectarBaseDatos();
-           
+
 
             $query = $this->leerScriptSQL("insertarAbandono.sql");
             $query = trim($query);
             $statement = $db->prepare($query);
-            $contenido = file_get_contents("abandonos.xml");
+            $contenido = file_get_contents(__DIR__ . "/abandonos.xml");
+            if ($contenido === false) {
+                throw new Exception("No se pudo leer abandonos.xml");
+            }
             $xml = new SimpleXMLElement($contenido);
 
-            if ($xml !== false) {
-                foreach ($xml->etapa as $etapa) {
-                    $numero = (int) $etapa['numero'];
-                    foreach ($etapa->abandono as $abandono) {
-                        $dorsal = (int) $abandono['dorsal'];
-                        $motivo =  (string) $abandono;
-                        $statement->bind_param(
-                            "iis",
-                            $dorsal,
-                            $numero,
-                            $motivo
 
-                        );
-                        $statement->execute();
-                    }
+            foreach ($xml->etapa as $etapa) {
+                $numero = (int) $etapa['numero'];
+                foreach ($etapa->abandono as $abandono) {
+                    $dorsal = (int) $abandono['dorsal'];
+                    $motivo =  (string) $abandono;
+                    $statement->bind_param(
+                        "iis",
+                        $dorsal,
+                        $numero,
+                        $motivo
+
+                    );
+                    $statement->execute();
                 }
             }
         } catch (Exception $e) {
-            return "Error al crear la base de datos: " . $e->getMessage();
+            return "Error al cargar el xml " . $e->getMessage();
         } finally {
 
-            if (is_resource($etapas)) {
-                fclose($etapas);
+            if ($statement !== null) {
+                $statement->close();
             }
 
             if ($db !== null) {
                 $db->close();
             }
-            
         }
         return "abandonos guardados exitosamente";
     }
@@ -332,7 +360,8 @@ class GestorBaseDatos
     private function descargarDatosEtapa(int $numEtapa): array
     {
         $db = null;
-        $etapa21 = null;
+        $fichero = null;
+        $archivo = null;
         $corredores = [];
         try {
 
@@ -366,17 +395,16 @@ class GestorBaseDatos
                 $corredores = $scraper->procesar();
             }
         } catch (Exception $e) {
-            throw new Exception("Error al crear la base de datos: " . $e->getMessage());
+            throw new Exception("Error descargar los datos de la etapa " . $e->getMessage());
         } finally {
 
 
-            if (is_resource($etapa21)) {
-                fclose($etapa21);
+            if (is_resource($fichero)) {
+                fclose($fichero);
             }
             if ($db !== null) {
                 $db->close();
             }
-            
         }
         return $corredores;
     }
@@ -387,9 +415,10 @@ class GestorBaseDatos
     public function obtenerClasificacionEtapas(int $etapa): string
     {
         $db = null;
+        $statement = null;
         try {
             $db = $this->conectarBaseDatos();
-            
+
 
             $queryVaciar = $this->leerScriptSQL("vaciarClasificacionEtapa.sql");
             $db->execute_query($queryVaciar);
@@ -397,12 +426,15 @@ class GestorBaseDatos
             $query = trim($query);
             $statement = $db->prepare($query);
             for ($i = 1; $i <= $etapa; $i++) {
-                $corredoresEtapa = $this->descargarDatosEtapa($etapa);
+                $corredoresEtapa = $this->descargarDatosEtapa($i);
                 set_time_limit(10);
                 foreach ($corredoresEtapa as $corredor) {
 
                     $dorsal = $corredor->dorsal;
                     $puesto = $corredor->puesto;
+                    if ($dorsal === '' || $dorsal === '0' || $puesto === '0') {
+                        continue;
+                    }
                     $tiempo = $this->tiempoEnSegundos($corredor->tiempo);
                     $bonificacion = $this->tiempoEnSegundos($corredor->bonificacion);
                     $penalizacion = $this->tiempoEnSegundos($corredor->penalizacion);
@@ -419,14 +451,19 @@ class GestorBaseDatos
                 }
             }
         } catch (Exception $e) {
-            throw new Exception("Error al crear la base de datos: " . $e->getMessage());
+            throw new Exception(
+                "Error en la etapa " . ($i ?? '?') .
+                    ", puesto " . ($puesto ?? '?') .
+                    ", dorsal '" . ($dorsal ?? '?') . "': " . $e->getMessage()
+            );
         } finally {
 
-
+            if ($statement !== null) {
+                $statement->close();
+            }
             if ($db !== null) {
                 $db->close();
             }
-            
         }
 
         return "clasificaciones cargadas exitosamente";
@@ -439,15 +476,30 @@ class GestorBaseDatos
         $db = null;
         try {
             $db = $this->conectarBaseDatos();
+            $queryUltimaEtapa = $this->leerScriptSQL("consultarUltimaEtapa.sql");
+            $resultado = $db->execute_query($queryUltimaEtapa);
+
+            try {
+                $fila = $resultado->fetch_assoc();
+                $ultimaEtapa = ($fila !== null && $fila['ultima'] !== null) ? (int) $fila['ultima'] : 0;
+            } finally {
+                $resultado->free();
+            }
+
+            if ($ultimaEtapa <= 0) {
+                throw new Exception("No se ha cargado aun ninguna etapa");
+            }
+
+
             return [
-                'etapaActual' => 19,
-                'infoEtapa'   => $this->obtenerInfoEtapa($db, 19),
-                'etapa'       => $this->obtenerClasificacionEtapaIndividual($db, 19),
-                'general'     => $this->obtenerClasificacionGeneral($db, 19),
-                'equipos'     => $this->obtenerClasificacionEquipos($db, 19)
+                'etapaActual' => $ultimaEtapa,
+                'infoEtapa'   => $this->obtenerInfoEtapa($db, $ultimaEtapa),
+                'etapa'       => $this->obtenerClasificacionEtapaIndividual($db, $ultimaEtapa),
+                'general'     => $this->obtenerClasificacionGeneral($db, $ultimaEtapa),
+                'equipos'     => $this->obtenerClasificacionEquipos($db, $ultimaEtapa)
             ];
         } catch (Exception $e) {
-            throw new Exception("Error al crear la base de datos: " . $e->getMessage());
+            throw new Exception("Error al obtener los datos de las clasificaciones " . $e->getMessage());
         } finally {
 
 
@@ -461,9 +513,11 @@ class GestorBaseDatos
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
         $db = null;
+        $statement = null;
+        $resultado = null;
         try {
             $db = $conexion;
-           
+
 
             $consulta = $this->leerScriptSQL("consultarInfoEtapa.sql");
             $statement = $db->prepare($consulta);
@@ -478,13 +532,27 @@ class GestorBaseDatos
 
             $resultado = $statement->get_result();
             $fila = $resultado->fetch_assoc();
+
+            if ($fila === null) {
+                throw new Exception("Error la etapa no se encuentra");
+            }
             $salida = $fila['salida'];
             $llegada = $fila['llegada'];
-            $fecha = $fila['fecha'];
+            $fechaRaw = (string) $fila['fecha'];
+            $dt = DateTimeImmutable::createFromFormat('Y-m-d', $fechaRaw)
+                ?: DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $fechaRaw);
+
+            $fecha = $dt ? $dt->format('d/m/Y') : $fechaRaw;
             return "{$salida} > {$llegada} - {$fecha}";
         } catch (Exception $e) {
-            return "Error al conectar la base de datos: " . $e->getMessage();
+            return "Error al obtener el info de la etapa " . $e->getMessage();
         } finally {
+            if ($resultado !== null) {
+                $resultado->free();
+            }
+            if ($statement !== null) {
+                $statement->close();
+            }
         }
     }
 
@@ -496,7 +564,7 @@ class GestorBaseDatos
         $corredores = [];
         try {
             $db = $conexion;
-            
+
 
             $consulta = $this->leerScriptSQL("consultarClasificacionEtapa.sql");
             $statement = $db->prepare($consulta);
@@ -529,7 +597,7 @@ class GestorBaseDatos
         } catch (Exception $e) {
             throw new Exception("Error al consultar la clasificación de la etapa: " . $e->getMessage());
         } finally {
-            if ($statement instanceof mysqli_stmt) {
+            if ($statement !== null) {
                 $statement->close();
             }
         }
@@ -541,10 +609,11 @@ class GestorBaseDatos
     {
         $db = null;
         $statement = null;
+        $resultado = null;
         $corredores = [];
         try {
             $db = $conexion;
-           
+
 
             $consulta = $this->leerScriptSQL("consultarClasificacionGeneral.sql");
             $statement = $db->prepare($consulta);
@@ -579,7 +648,10 @@ class GestorBaseDatos
         } catch (Exception $e) {
             throw new Exception("Error al consultar la clasificación general: " . $e->getMessage());
         } finally {
-            if ($statement instanceof mysqli_stmt) {
+            if ($resultado !== null) {
+                $resultado->free();
+            }
+            if ($statement !== null) {
                 $statement->close();
             }
         }
@@ -589,24 +661,19 @@ class GestorBaseDatos
     /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
-        $db = null;
         $statement = null;
+        $resultado = null;
+
         $equipos = [];
         $datos = [];
         $tiempos = [];
+
         try {
-            $db = $conexion;
-
             $consulta = $this->leerScriptSQL("consultarClasificacionEquipos.sql");
-            $statement = $db->prepare($consulta);
+            $statement = $conexion->prepare($consulta);
 
-            $statement->bind_param(
-                "i",
-                $hastaEtapa
-            );
-
+            $statement->bind_param("i", $hastaEtapa);
             $statement->execute();
-
 
             $resultado = $statement->get_result();
             while ($fila = $resultado->fetch_assoc()) {
@@ -615,30 +682,39 @@ class GestorBaseDatos
                 $codigo = $fila['codigo_uci'];
                 $nombre = $fila['equipo'];
                 $tiempo = (int) $fila['tiempo_segundos'];
+
                 $datos[$idEquipo] = [$codigo, $nombre];
                 $tiempos[$idEquipo][$etapa][] = $tiempo;
             }
 
+            $etapasConDatos = [];
+            foreach ($tiempos as $etapasEquipo) {
+                foreach (array_keys($etapasEquipo) as $numEtapa) {
+                    $etapasConDatos[$numEtapa] = true;
+                }
+            }
+            $numEtapasEsperadas = count($etapasConDatos);
 
             $totales = [];
-            foreach ($tiempos as $idEquipo => $etapas) {
-                $total = 0;
-                $completo = count($etapas) === $hastaEtapa;
+            if ($numEtapasEsperadas > 0) {
+                foreach ($tiempos as $idEquipo => $etapas) {
+                    $total = 0;
+                    $completo = count($etapas) === $numEtapasEsperadas;
 
-                foreach ($etapas as $lista) {
-                    if (count($lista) < 3) {
-                        $completo = false;
+                    foreach ($etapas as $lista) {
+                        if (count($lista) < 3) {
+                            $completo = false;
+                        }
+                        sort($lista);
+                        $total += array_sum(array_slice($lista, 0, 3));
                     }
-                    sort($lista);
-                    $total += array_sum(array_slice($lista, 0, 3));
-                }
 
-                if ($completo) {
-                    $totales[$idEquipo] = $total;
+                    if ($completo) {
+                        $totales[$idEquipo] = $total;
+                    }
                 }
             }
             asort($totales);
-
 
             $posicion = 1;
             foreach ($totales as $idEquipo => $total) {
@@ -660,13 +736,16 @@ class GestorBaseDatos
         } catch (Exception $e) {
             throw new Exception("Error al consultar la clasificación por equipos: " . $e->getMessage());
         } finally {
-            if ($statement instanceof mysqli_stmt) {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+            if ($statement !== null) {
                 $statement->close();
             }
         }
+
         return $equipos;
     }
-
     /* Convierte cadenas de tiempo ("04h 58' 01''", "B : 10''") a segundos enteros */
     private function tiempoEnSegundos(string $tiempo): int
     {

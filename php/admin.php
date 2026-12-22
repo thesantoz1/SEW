@@ -35,25 +35,25 @@ $contenidoMain = $controlador->obtenerContenidoMain();
 <body>
 
 <header>
-        <h1> <a href="index.html">LaVuelta2026</a> </h1>
+        <h1> <a href="../index.html">LaVuelta2026</a> </h1>
         <button type="button" aria-label="Abrir menu de navegacion" aria-expanded="false">☰</button>
         <nav>
             <a href="../index.html" title="Pagina principal de la etapa 19 de LaVuelta2026">Inicio</a>
             <a href="../ciclista.html" title="Pagina del ciclista especifico de LaVuelta2026">Ciclista</a>
             <a href="../equipo.html" title="Pagina del equipo del ciclista especifico de  LaVuelta2026">Equipo</a>
             <a href="../etapa.html" title="Pagina con detalles de la etapa 19 de LaVuelta2026">Etapa</a>
-            <a href="meteorologia.html"
+            <a href="../meteorologia.html"
                 title="Pagina principal de la meteorologia etapa 19 de LaVuelta2026">Meteorologia</a>
             <a href="../clasificaciones.php"
                 title="Pagina principal de la clasificaciones de la etapa 19 de LaVuelta2026">Clasificaciones</a>
-            <a href="../juegos.html" aria-current="page"
+            <a href="../juegos.html" 
                 title="Pagina sobre preguntas interactivas la etapa 19 de LaVuelta2026">Juegos</a>
             <a href="../ayuda.html" title="Ayuda sobre la pagina de la etapa 19 de LaVuelta2026">Ayuda</a>
         </nav>
     </header>
 
 
-<nav aria-label="migas">
+
     <nav aria-label="migas">
         <ol>
             <li>
@@ -67,7 +67,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
         </ol>
     </nav>
 
-</nav>
+
 <div>
     <!--AÑADIR el contenedor anónimo Herramientas
     que contiene Buscador y Admin 
@@ -82,7 +82,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
             <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
         </search>
 
-        <a href="php/admin.php" title="Iniciar sesion admin" aria-current="page">
+        <a href="../php/admin.php" title="Iniciar sesion admin" aria-current="page">
             <img src="../multimedia/admin.png" alt="Icono de usuario" width="16" height="16"/>
             Admin
         </a>

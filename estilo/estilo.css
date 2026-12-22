@@ -75,8 +75,8 @@ footer a:hover {
   color: var(--color-secundario);/* ADVERTENCIA: color principal de fondo heredado de header y footer */
 }
 
-/* Especifidad : 003*/
-header + nav>ol{
+/* Especifidad : 011*/
+nav[aria-label="migas"]{
   font-size: 0.75em;
   
   list-style-type: none

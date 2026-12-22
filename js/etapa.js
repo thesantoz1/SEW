@@ -187,7 +187,7 @@ class Etapa {
         const h4_2 = document.createElement("h4")
         h4_2.textContent = "Videos de la etapa"
         section.insertAdjacentElement("beforeend", h4_2)
-        multimedia.find("video").each((indice,element) => {
+        multimedia.find("video").each((indice, element) => {
 
             const video = document.createElement("video")
             video.setAttribute("src", $(element).text().trim())
@@ -199,8 +199,8 @@ class Etapa {
         h4_3.textContent = "Audios de la etapa"
         section.insertAdjacentElement("beforeend", h4_3)
 
-        multimedia.find("sonido").each((indice,element) => {
-           
+        multimedia.find("sonido").each((indice, element) => {
+
             const audio = document.createElement("audio")
             audio.setAttribute("src", $(element).text().trim())
             audio.setAttribute("controls", "")
@@ -250,7 +250,7 @@ class CargadorKML {
         xmlProcesado.find("LineString coordinates").each((indice, elemento) => {
             const tuplas = $(elemento).text().trim().split(/\s+/)
             tuplas.forEach(tupla => {
-                const [ longitud ,latitud] = tupla.split(",").map(Number)
+                const [longitud, latitud] = tupla.split(",").map(Number)
                 this.puntos_kml.push({ longitud, latitud })
             })
         })
@@ -260,29 +260,32 @@ class CargadorKML {
 
     }
     insertarCapaKML() {
-        const h3 = document.createElement("h3")
-        h3.textContent = "Mapa dinamico"
-        document.querySelector("main").insertAdjacentElement("beforeend", h3)
-        const contenedor = document.createElement("div")
-        console.log("insertando")
-        const coorSalida = [this.salida.latitud,this.salida.longitud]
-        document.querySelector("main").insertAdjacentElement("beforeend", contenedor)
-        const mapa = L.map(contenedor).setView(coorSalida, 15)
+        const main = document.querySelector("main");
+        const section = document.createElement("section");
+
+        const h3 = document.createElement("h3");
+        h3.textContent = "Mapa dinamico";
+
+        const contenedor = document.createElement("div");
+        section.append(h3, contenedor);
+        main.insertAdjacentElement("beforeend", section);
+
+        const coorSalida = [this.salida.latitud, this.salida.longitud];
+        const mapa = L.map(contenedor).setView(coorSalida, 15);
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: "&copy; OpenStreetMap"
-        }).addTo(mapa)
+        }).addTo(mapa);
 
-        L.marker(coorSalida).addTo(mapa)
-            this.puntos_kml.forEach(element => {
-                
-                const punto = [element.latitud, element.longitud]
-                L.marker(punto).addTo(mapa)
-            });
-            const coordenadas = this.puntos_kml.map(p => [p.latitud, p.longitud])
-            mapa.fitBounds(coordenadas)
-            L.polyline(coordenadas).addTo(mapa)
-        
+        // Solo marcador en la salida
+        L.marker(coorSalida).addTo(mapa);
+
+        // Línea completa del recorrido sin marcadores intermedios
+        const coordenadas = this.puntos_kml.map(p => [p.latitud, p.longitud]);
+        if (coordenadas.length > 0) {
+            L.polyline(coordenadas).addTo(mapa);
+            mapa.fitBounds(coordenadas);
+        }
     }
 }
 
